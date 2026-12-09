@@ -6,9 +6,11 @@ interface RulesDrawerProps {
   onClose: () => void;
 }
 
+const BASE = import.meta.env.BASE_URL;
+
 const POWER_CARDS = [
   {
-    img: '/Cards/card-my half value.png',
+    img: `${BASE}Cards/card-my half value.png`,
     name: 'My Half Value',
     pts: '0 pts',
     phase: 'Passive — held in hand',
@@ -16,7 +18,7 @@ const POWER_CARDS = [
     rule: 'Keeps in your hand. Halves your entire hand total at scoring. Having 2 copies = ¼ of your total (stacks multiplicatively).',
   },
   {
-    img: '/Cards/card-declare now.png',
+    img: `${BASE}Cards/card-declare now.png`,
     name: 'I Declare Now',
     pts: '0 pts',
     phase: 'After discarding',
@@ -24,7 +26,7 @@ const POWER_CARDS = [
     rule: 'Discard this card to immediately end the round. All hands are revealed and scored. You get 0 pts if you have the lowest total, otherwise +25 penalty.',
   },
   {
-    img: "/Cards/card-i dont pick.png",
+    img: `${BASE}Cards/card-i dont pick.png`,
     name: "I Don't Pick",
     pts: '0 pts',
     phase: 'Draw Phase / Pick Phase',
@@ -32,7 +34,7 @@ const POWER_CARDS = [
     rule: 'Skip the normal draw phase (neither drawing from deck nor discard). Throw this card together with any valid set in hand (single, pair, pure sequence, or impure sequence) in the same turn.',
   },
   {
-    img: '/Cards/card-discover now.png',
+    img: `${BASE}Cards/card-discover now.png`,
     name: 'I Discover Now',
     pts: '0 pts',
     phase: 'During draw phase',

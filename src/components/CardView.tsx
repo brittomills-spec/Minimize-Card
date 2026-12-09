@@ -18,11 +18,13 @@ const COLOR_LABEL: Record<string, string> = {
   Red: 'R', Yellow: 'Y', Green: 'G', Blue: 'B',
 };
 
+const BASE = import.meta.env.BASE_URL;
+
 const POWER_IMAGE: Record<string, string> = {
-  MY_HALF_VALUE: '/Cards/card-my half value.png',
-  I_DONT_PICK: '/Cards/card-i dont pick.png',
-  I_DISCOVER_NOW: '/Cards/card-discover now.png',
-  I_DECLARE_NOW: '/Cards/card-declare now.png',
+  MY_HALF_VALUE: `${BASE}Cards/card-my half value.png`,
+  I_DONT_PICK: `${BASE}Cards/card-i dont pick.png`,
+  I_DISCOVER_NOW: `${BASE}Cards/card-discover now.png`,
+  I_DECLARE_NOW: `${BASE}Cards/card-declare now.png`,
 };
 
 export const CardView: React.FC<CardViewProps> = ({
@@ -59,16 +61,16 @@ export const CardView: React.FC<CardViewProps> = ({
 
   if (card.type === 'JOKER') {
     return (
-      <div className={classes} style={style} onClick={handleClick}>
+      <div className={`${classes} card-joker`} style={style} onClick={handleClick}>
         {renderBadge}
-        <img src="/Cards/card-joker.png" alt="Joker" />
+        <img src={`${BASE}Cards/card-joker.png`} alt="Joker" />
       </div>
     );
   }
 
   if (card.type === 'POWER' && card.powerType) {
     return (
-      <div className={classes} style={style} onClick={handleClick}>
+      <div className={`${classes} card-power card-power-${card.powerType.toLowerCase()}`} style={style} onClick={handleClick}>
         {renderBadge}
         <img src={POWER_IMAGE[card.powerType]} alt={card.powerType} />
       </div>
@@ -96,7 +98,7 @@ export const CardView: React.FC<CardViewProps> = ({
 };
 
 export const CardBack: React.FC<{ onClick?: () => void; className?: string; style?: React.CSSProperties; disabled?: boolean }> = ({ onClick, className = '', style, disabled }) => (
-  <div className={`card ${className}${disabled ? ' disabled' : ''}`} style={style} onClick={disabled ? undefined : onClick}>
-    <img src="/Cards/card-back.png" alt="Card back" />
+  <div className={`card card-back ${className}${disabled ? ' disabled' : ''}`} style={style} onClick={disabled ? undefined : onClick}>
+    <img src={`${BASE}Cards/card-back.png`} alt="Card back" />
   </div>
 );

@@ -2,6 +2,9 @@ import express from 'express';
 import { createServer } from 'http';
 import { Server, Socket } from 'socket.io';
 import cors from 'cors';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { GameState } from '../src/engine/types';
 import {
   createInitialGameState,
@@ -286,7 +289,23 @@ io.on('connection', (socket: Socket) => {
   });
 });
 
-const PORT = 3001;
+app.get('/health', (_req, res) => {
+  res.status(200).json({ ok: true, rooms: rooms.size });
+});
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const distDir = path.resolve(__dirname, '../dist');
+
+if (fs.existsSync(path.join(distDir, 'index.html'))) {
+  app.use(express.static(distDir));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/socket.io')) return next();
+    res.sendFile(path.join(distDir, 'index.html'));
+  });
+}
+
+const PORT = Number(process.env.PORT) || 3001;
 httpServer.listen(PORT, () => {
   console.log(`MINIMIZE server running on http://localhost:${PORT}`);
 });

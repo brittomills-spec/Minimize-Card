@@ -95,7 +95,7 @@ export default function App() {
 
   // ── SOCKET SETUP (online mode) ──
   const connectSocket = useCallback((name: string) => {
-    const socket = io({ transports: ['websocket'] });
+    const socket = io({ transports: ['websocket', 'polling'] });
     socketRef.current = socket;
 
     socket.on('gameState', (state: GameState) => {
@@ -403,23 +403,27 @@ export default function App() {
 
   // ── GAME OVER ──
   if (gameState.phase === 'GAME_OVER') {
+    const activeResults = (gameState.lastRoundResults && gameState.lastRoundResults.length > 0)
+      ? gameState.lastRoundResults
+      : roundResults;
+
     return (
       <div className="app">
         <VictoryScreen
           gameState={gameState}
           onPlayAgain={startSolo}
           onOpenScoreboard={() => {
-            if (gameState.lastRoundResults && gameState.lastRoundResults.length > 0) {
-              setRoundResults(gameState.lastRoundResults);
+            if (activeResults.length > 0) {
+              setRoundResults(activeResults);
             }
             setShowScoreboard(true);
           }}
           onLeave={leaveGame}
         />
-        {showScoreboard && roundResults.length > 0 && (
+        {showScoreboard && (
           <Scoreboard
             gameState={gameState}
-            results={roundResults}
+            results={activeResults}
             myPlayerId={myPlayerId}
             onNextRound={isSolo ? soloNextRound : onlineNextRound}
             onClose={() => setShowScoreboard(false)}
