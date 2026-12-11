@@ -306,6 +306,6 @@ if (fs.existsSync(path.join(distDir, 'index.html'))) {
 }
 
 const PORT = Number(process.env.PORT) || 3001;
-httpServer.listen(PORT, () => {
-  console.log(`MINIMIZE server running on http://localhost:${PORT}`);
+httpServer.listen(PORT, '0.0.0.0', () => {
+  console.log(`MINIMIZE server running on http://0.0.0.0:${PORT}`);
 });
